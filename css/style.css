@@ -1,0 +1,15 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 40px;
+    transition: 0.3s;
+}
+
+.dark {
+    background: #111;
+    color: white;
+}
+
+button {
+    padding: 12px 20px;
+    cursor: pointer;
+}
