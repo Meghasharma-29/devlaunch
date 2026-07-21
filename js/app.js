@@ -1,116 +1,165 @@
-// This file runs in the browser (because index.html loads it via <script src="./js/app.js">).
-// It controls two things:
-//  1) Dark/light theme toggle
-//  2) A simple task list (add tasks to the page)
+// =============================
+// Theme Toggle
+// =============================
 
-// 1) Grab references to HTML elements by their IDs.
-const button = document.getElementById("themeBtn"); // The button that toggles theme
-const heading = document.getElementById("heading"); // The <h1> text we update
-const taskList = document.getElementById("taskList"); // The <ul> where tasks will appear
-const input = document.getElementById("taskInput"); // The text input where user types a task
-const taskButton = document.getElementById("addTaskBtn"); // The button that adds a task
-const deleteButton = document.getElementById("deleteTaskBtn"); // The button that delete a task
+// Get the Theme button from HTML
+const button = document.getElementById("themeBtn");
 
-// 2) Store tasks in memory.
-//    Each task will be an object like: { id, title, completed }
-const tasks = [];
+// Get the heading
+const heading = document.getElementById("heading");
 
-// 3) Attach event listeners.
-//    - When the theme button is clicked, run changeTheme.
-//    - When the add-task button is clicked, run addTask.
+// Get the UL where tasks will be displayed
+const taskList = document.getElementById("taskList");
+
+// Get the input field
+const input = document.getElementById("taskInput");
+
+// Get the Add Task button
+const taskButton = document.getElementById("addTaskBtn");
+
+
+// Store all tasks inside an array
+// We are using 'let' because filter() returns a new array.
+let tasks = [];
+
+
+// =============================
+// Event Listeners
+// =============================
+
+// When Theme button is clicked
 button.addEventListener("click", changeTheme);
+
+// When Add Task button is clicked
 taskButton.addEventListener("click", addTask);
-deleteButton.addEventListener("click", deleteTask);
 
 
-// ------------------------------------------------------------
-// Theme toggle
-// ------------------------------------------------------------
+// =============================
+// Theme Function
+// =============================
 
 function changeTheme() {
-  // Toggle adds the class if it's missing, and removes it if it's present.
-  document.body.classList.toggle("dark");
 
-  // After toggling, check if the class is now present.
-  if (document.body.classList.contains("dark")) {
-    // If dark mode is enabled, update the heading text.
-    heading.textContent = "Dark Mode Enabled 🌙";
-  } else {
-    // Otherwise, set it back to the default text.
-    heading.textContent = "Welcome to DevLaunch";
-  }
+    // Add or remove the dark class
+    document.body.classList.toggle("dark");
+
+    // Check whether dark mode is active
+    if (document.body.classList.contains("dark")) {
+
+        heading.textContent = "Dark Mode Enabled 🌙";
+
+    } else {
+
+        heading.textContent = "Welcome to DevLaunch";
+
+    }
+
 }
 
-// ------------------------------------------------------------
-// Add task + render task list
-// ------------------------------------------------------------
+
+// =============================
+// Add Task
+// =============================
 
 function addTask() {
-  // Read the current text the user typed.
-  const taskText = input.value.trim();
 
-  // If the input is empty, do nothing (prevents blank tasks).
-  if (!taskText) return;
+    // Get text from input and remove extra spaces
+    const taskText = input.value.trim();
 
-  // Create a task object.
-  const task = {
-    id: Date.now(), // unique-ish id based on current time
-    title: taskText, // store what the user typed
-    completed: false // not used yet, but keeps a useful structure
-  };
+    // Stop if input is empty
+    if (!taskText) return;
 
-  // Save the new task into our tasks array.
-  tasks.push(task);
+    // Create one task object
+    const task = {
 
-  // Re-draw the list on the page.
-  renderTask();
+        // Unique ID
+        id: Date.now(),
 
-  // Clear the input so the user can type the next task.
-  input.value = "";
+        // Task title
+        title: taskText,
+
+        // We'll use this later
+        completed: false
+
+    };
+
+    // Save object into array
+    tasks.push(task);
+
+    // Refresh UI
+    renderTask();
+
+    // Clear input
+    input.value = "";
+
 }
+
+
+// =============================
+// Render Tasks
+// =============================
 
 function renderTask() {
-  // Clear the current list items from the <ul>.
-  taskList.innerHTML = "";
 
-  // Go through every task we have stored.
-  tasks.forEach(function (task) {
-    // Create a new list item <li> for this task.
-    const li = document.createElement("li");
+    // Remove all existing list items
+    taskList.innerHTML = "";
 
-    // Put the task title inside the <li>.
-    li.textContent = task.title;
+    // Loop through every task
+    tasks.forEach(function (task) {
 
-    // Add the <li> to the <ul> in the page.
-    taskList.appendChild(li);
-  });
+        // Create one LI
+        const li = document.createElement("li");
+
+        // Show task title
+        li.textContent = task.title + " ";
+
+        // ------------------------
+        // Create Delete Button
+        // ------------------------
+
+        // Create button
+        const deleteBtn = document.createElement("button");
+
+        // Text inside button
+        deleteBtn.textContent = "Delete";
+
+        // When clicked,
+        // send current task ID
+        deleteBtn.addEventListener("click", function () {
+
+            deleteTask(task.id);
+
+        });
+
+        // Put button inside LI
+        li.appendChild(deleteBtn);
+
+        // Put LI inside UL
+        taskList.appendChild(li);
+
+    });
+
 }
 
 
+// =============================
+// Delete Task
+// =============================
 
-function deleteTask() {
-  // Simple behavior: delete the most recently added task
-  if (tasks.length === 0) return;
+function deleteTask(id) {
 
-  tasks.pop();
-  renderTask();
+    // Create a new array
+    // Keep only tasks
+    // whose ID is NOT equal
+    // to clicked task.
+
+    tasks = tasks.filter(function (task) {
+
+        return task.id !== id;
+
+    });
+
+    // Draw updated list
+    renderTask();
+
 }
-
-
-// -----------------code flowchart-------------
-
-// When the button is clicked:
-
-// Get the text from the input.
-// Create a task object.
-// Store it in the array.
-// Call renderTasks().
-// Clear the input box.
-// Inside renderTasks():
-// Remove all existing `// ` elements.
-// Loop through the tasks array.
-// Create one `// ` for each task.
-// Set its text.
-// Append it to the `// `
-
-// --------------end--------------
