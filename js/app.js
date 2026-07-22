@@ -22,6 +22,8 @@ const taskButton = document.getElementById("addTaskBtn");
 // We are using 'let' because filter() returns a new array.
 let tasks = [];
 
+let editingTaskId = null;
+
 
 // =============================
 // Event Listeners
@@ -40,19 +42,19 @@ taskButton.addEventListener("click", addTask);
 
 function changeTheme() {
 
-    // Add or remove the dark class
-    document.body.classList.toggle("dark");
+  // Add or remove the dark class
+  document.body.classList.toggle("dark");
 
-    // Check whether dark mode is active
-    if (document.body.classList.contains("dark")) {
+  // Check whether dark mode is active
+  if (document.body.classList.contains("dark")) {
 
-        heading.textContent = "Dark Mode Enabled 🌙";
+    heading.textContent = "Dark Mode Enabled 🌙";
 
-    } else {
+  } else {
 
-        heading.textContent = "Welcome to DevLaunch";
+    heading.textContent = "Welcome to DevLaunch";
 
-    }
+  }
 
 }
 
@@ -61,36 +63,43 @@ function changeTheme() {
 // Add Task
 // =============================
 
+
 function addTask() {
 
-    // Get text from input and remove extra spaces
-    const taskText = input.value.trim();
+  const taskText = input.value.trim();
 
-    // Stop if input is empty
-    if (!taskText) return;
+  if (!taskText) return;
 
-    // Create one task object
-    const task = {
+  // Editing existing task
+  if (editingTaskId !== null) {
 
-        // Unique ID
-        id: Date.now(),
+    const task = tasks.find(function (task) {
+      return task.id === editingTaskId;
+    });
 
-        // Task title
-        title: taskText,
+    task.title = taskText;
 
-        // We'll use this later
-        completed: false
-
-    };
-
-    // Save object into array
-    tasks.push(task);
-
-    // Refresh UI
     renderTask();
 
-    // Clear input
     input.value = "";
+
+    editingTaskId = null;
+
+    return;
+  }
+
+  // Create new task
+  const task = {
+    id: Date.now(),
+    title: taskText,
+    completed: false
+  };
+
+  tasks.push(task);
+
+  renderTask();
+
+  input.value = "";
 
 }
 
@@ -101,40 +110,97 @@ function addTask() {
 
 function renderTask() {
 
-    // Remove all existing list items
+    // Remove all existing tasks from the screen.
+    // This prevents duplicate tasks from appearing.
     taskList.innerHTML = "";
 
-    // Loop through every task
+    // Loop through every task stored in the array.
     tasks.forEach(function (task) {
 
-        // Create one LI
+        // Create one <li> element for this task.
         const li = document.createElement("li");
 
+        // -----------------------------
         // Show task title
-        li.textContent = task.title + " ";
+        // -----------------------------
 
-        // ------------------------
-        // Create Delete Button
-        // ------------------------
+        // If task is completed,
+        // show a check mark before the title.
+        if (task.completed) {
 
-        // Create button
+            li.textContent = "✔ " + task.title + " ";
+
+        } else {
+
+            li.textContent = task.title + " ";
+
+        }
+
+        // -----------------------------
+        // Edit Button
+        // -----------------------------
+
+        const editBtn = document.createElement("button");
+
+        editBtn.textContent = "Edit";
+
+        // When Edit is clicked,
+        // send this task's ID.
+        editBtn.addEventListener("click", function () {
+
+            editTask(task.id);
+
+        });
+
+
+        // -----------------------------
+        // Delete Button
+        // -----------------------------
+
         const deleteBtn = document.createElement("button");
 
-        // Text inside button
         deleteBtn.textContent = "Delete";
 
-        // When clicked,
-        // send current task ID
+        // When Delete is clicked,
+        // delete only this task.
         deleteBtn.addEventListener("click", function () {
 
             deleteTask(task.id);
 
         });
 
-        // Put button inside LI
+
+        // -----------------------------
+        // Complete Button
+        // -----------------------------
+
+        const completeBtn = document.createElement("button");
+
+        // If completed,
+        // show Undo.
+        // Otherwise show Complete.
+        completeBtn.textContent = task.completed ? "Undo" : "Complete";
+
+        // Toggle completed status
+        completeBtn.addEventListener("click", function () {
+
+            toggleComplete(task.id);
+
+        });
+
+
+        // -----------------------------
+        // Add all buttons into LI
+        // -----------------------------
+
+        li.appendChild(editBtn);
+
         li.appendChild(deleteBtn);
 
-        // Put LI inside UL
+        li.appendChild(completeBtn);
+
+
+        // Finally show LI on the webpage.
         taskList.appendChild(li);
 
     });
@@ -148,18 +214,57 @@ function renderTask() {
 
 function deleteTask(id) {
 
-    // Create a new array
-    // Keep only tasks
-    // whose ID is NOT equal
-    // to clicked task.
+  // Create a new array
+  // Keep only tasks
+  // whose ID is NOT equal
+  // to clicked task.
 
-    tasks = tasks.filter(function (task) {
+  tasks = tasks.filter(function (task) {
 
-        return task.id !== id;
+    return task.id !== id;
+
+  });
+
+  // Draw updated list
+  renderTask();
+
+}
+
+// =============================
+// Edit Task
+// =============================
+
+function editTask(id) {
+
+  const task = tasks.find(function (task) {
+    return task.id === id;
+  });
+
+  input.value = task.title;
+
+  editingTaskId = id;
+
+
+
+}
+
+
+function toggleComplete(id) {
+
+    // Find the task whose ID matches
+    // the clicked button.
+    const task = tasks.find(function (task) {
+
+        return task.id === id;
 
     });
 
-    // Draw updated list
+    // Reverse the completed value.
+    // false → true
+    // true → false
+    task.completed = !task.completed;
+
+    // Draw updated tasks.
     renderTask();
 
 }
