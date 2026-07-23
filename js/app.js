@@ -17,6 +17,9 @@ const input = document.getElementById("taskInput");
 // Get the Add Task button
 const taskButton = document.getElementById("addTaskBtn");
 
+// Get the search input field
+const searchInput = document.getElementById("searchInput");
+
 
 // Store all tasks inside an array
 // We are using 'let' because filter() returns a new array.
@@ -34,6 +37,9 @@ button.addEventListener("click", changeTheme);
 
 // When Add Task button is clicked
 taskButton.addEventListener("click", addTask);
+
+// when user types text
+searchInput.addEventListener("input", searchTask);
 
 
 // =============================
@@ -79,7 +85,7 @@ function addTask() {
 
     task.title = taskText;
 
-    renderTask();
+    renderTask(tasks);
 
     input.value = "";
 
@@ -97,7 +103,9 @@ function addTask() {
 
   tasks.push(task);
 
-  renderTask();
+  saveTasks()
+
+  renderTask(tasks);
 
   input.value = "";
 
@@ -108,14 +116,14 @@ function addTask() {
 // Render Tasks
 // =============================
 
-function renderTask() {
+function renderTask(taskArray) {
 
     // Remove all existing tasks from the screen.
     // This prevents duplicate tasks from appearing.
     taskList.innerHTML = "";
 
     // Loop through every task stored in the array.
-    tasks.forEach(function (task) {
+    taskArray.forEach(function (task) {
 
         // Create one <li> element for this task.
         const li = document.createElement("li");
@@ -225,8 +233,10 @@ function deleteTask(id) {
 
   });
 
+  saveTasks()
+
   // Draw updated list
-  renderTask();
+  renderTask(tasks);
 
 }
 
@@ -242,11 +252,17 @@ function editTask(id) {
 
   input.value = task.title;
 
+  saveTasks()
+
   editingTaskId = id;
 
 
 
 }
+
+// =============================
+// update Task
+// =============================
 
 
 function toggleComplete(id) {
@@ -264,7 +280,61 @@ function toggleComplete(id) {
     // true → false
     task.completed = !task.completed;
 
+    saveTasks()
+
     // Draw updated tasks.
-    renderTask();
+    renderTask(tasks);
 
 }
+
+function saveTasks() {
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+}
+
+
+function loadTasks() {
+
+    const savedTasks = localStorage.getItem("tasks");
+
+    if (savedTasks) {
+
+        tasks.push(...JSON.parse(savedTasks));
+
+        renderTask(tasks);
+
+    }
+
+}
+
+loadTasks();
+
+
+// =============================
+// search Task
+// =============================
+
+function searchTask() {
+
+    // Read what the user typed
+    const searchText = searchInput.value.toLowerCase();
+
+    // Keep only matching tasks
+    const filteredTasks = tasks.filter(function(task){
+
+        return task.title.toLowerCase().includes(searchText);
+
+    });
+
+    // Show only matching tasks
+    renderTask(filteredTasks);
+
+}
+
+
+
+
+
+
+
