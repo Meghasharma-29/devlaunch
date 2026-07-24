@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,23 +23,43 @@
 
         <h2>Tasks</h2>
 
-        <input
-    type="text"
-    id="searchInput"
-    placeholder="Search tasks..."
->
+        <input type="text" id="searchInput" placeholder="Search tasks...">
 
-        <input
-            type="text"
-            id="taskInput"
-            placeholder="Enter a task"
-        >
+        <input type="text" id="taskInput" placeholder="Enter a task">
 
         <button id="addTaskBtn">
             Add Task
         </button>
 
-       
+        <button id="sortAscBtn">
+            Sort A-Z
+        </button>
+
+        <button id="sortDescBtn">
+            Sort Z-A
+        </button>
+
+        <div id="taskCounter">
+
+            <p>Total Tasks : <span id="totalTask">0</span></p>
+
+            <p>Completed : <span id="completedTask">0</span></p>
+
+            <p>Pending : <span id="pendingTask">0</span></p>
+
+        </div>
+
+        <button id="allTaskBtn">
+    All
+</button>
+
+<button id="completedTaskBtn">
+    Completed
+</button>
+
+<button id="pendingTaskBtn">
+    Pending
+</button>
 
         <ul id="taskList">
 
@@ -49,4 +70,5 @@
     <script src="./js/app.js"></script>
 
 </body>
+
 </html>
