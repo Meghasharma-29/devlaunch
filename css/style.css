@@ -1,15 +1,370 @@
-body {
-    font-family: Arial, sans-serif;
-    padding: 40px;
-    transition: 0.3s;
+/* ==========================================
+   Global Styles
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.dark {
-    background: #111;
+body {
+    background: #f4f7fb;
+    color: #333;
+    transition: 0.3s;
+    padding: 40px;
+}
+
+/* Dark Theme */
+
+body.dark {
+    background: #1d1f27;
     color: white;
 }
 
-button {
-    padding: 12px 20px;
-    cursor: pointer;
+/* ==========================================
+   Heading
+========================================== */
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 36px;
+}
+
+/* ==========================================
+   Main Container
+========================================== */
+
+.task-section {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+
+}
+
+body.dark .task-section{
+
+    background:#2a2d3a;
+
+}
+
+/* ==========================================
+   Inputs
+========================================== */
+
+input{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:15px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+    outline:none;
+
+}
+
+input:focus{
+
+    border-color:#4f46e5;
+
+}
+
+/* ==========================================
+   Buttons
+========================================== */
+
+button{
+
+    padding:10px 18px;
+
+    margin:5px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+/* Add */
+
+#addTaskBtn{
+
+    background:#4CAF50;
+
+    color:white;
+
+}
+
+#addTaskBtn:hover{
+
+    background:#3f9143;
+
+}
+
+/* Theme */
+
+#themeBtn{
+
+    display:block;
+
+    margin:0 auto 25px;
+
+    background:#6366f1;
+
+    color:white;
+
+}
+
+#themeBtn:hover{
+
+    background:#4f46e5;
+
+}
+
+/* Sort */
+
+#sortAscBtn,
+#sortDescBtn{
+
+    background:#0ea5e9;
+
+    color:white;
+
+}
+
+#sortAscBtn:hover,
+#sortDescBtn:hover{
+
+    background:#0284c7;
+
+}
+
+/* Filter */
+
+#allTaskBtn{
+
+    background:#6b7280;
+
+    color:white;
+
+}
+
+#completedTaskBtn{
+
+    background:#16a34a;
+
+    color:white;
+
+}
+
+#pendingTaskBtn{
+
+    background:#f59e0b;
+
+    color:white;
+
+}
+
+#allTaskBtn:hover{
+
+    background:#4b5563;
+
+}
+
+#completedTaskBtn:hover{
+
+    background:#15803d;
+
+}
+
+#pendingTaskBtn:hover{
+
+    background:#d97706;
+
+}
+
+/* ==========================================
+   Counter
+========================================== */
+
+#taskCounter{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin:25px 0;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    background:#eef2ff;
+
+    font-weight:bold;
+
+}
+
+body.dark #taskCounter{
+
+    background:#3a3d4f;
+
+}
+
+/* ==========================================
+   Task List
+========================================== */
+
+#taskList{
+
+    list-style:none;
+
+    margin-top:20px;
+
+}
+
+#taskList li{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#f8fafc;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    margin-bottom:12px;
+
+    transition:.3s;
+
+}
+
+#taskList li:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 5px 12px rgba(0,0,0,.1);
+
+}
+
+body.dark #taskList li{
+
+    background:#404455;
+
+}
+
+/* ==========================================
+   Buttons Created from JavaScript
+========================================== */
+
+.edit-btn{
+
+    background:#facc15;
+
+    color:black;
+
+}
+
+.delete-btn{
+
+    background:#ef4444;
+
+    color:white;
+
+}
+
+.complete-btn{
+
+    background:#22c55e;
+
+    color:white;
+
+}
+
+.edit-btn:hover{
+
+    background:#eab308;
+
+}
+
+.delete-btn:hover{
+
+    background:#dc2626;
+
+}
+
+.complete-btn:hover{
+
+    background:#16a34a;
+
+}
+
+
+.button-group,
+.filter-group{
+
+    display:flex;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:20px;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:768px){
+
+    body{
+
+        padding:20px;
+
+    }
+
+    .task-section{
+
+        padding:20px;
+
+    }
+
+    #taskCounter{
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
 }
